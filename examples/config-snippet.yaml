@@ -1,0 +1,25 @@
+# Example Hermes config.yaml snippet for Discord voice chat.
+# Merge these sections into your ~/.hermes/config.yaml (or the .env-aware
+# profile config). Replace placeholder values — never commit real tokens.
+
+platforms:
+  discord:
+    enabled: true
+    # Optional: require an @mention in group channels before the bot replies.
+    # DMs always work without a mention.
+    require_mention: false
+
+# --- Text-to-speech (bot voice output) -------------------------------
+tts:
+  provider: edge          # free Microsoft Edge TTS — no API key needed
+  voice: en-US-JennyNeural # any Edge voice; see `edge-tts --list-voices`
+  # Alternative providers that need an API key: "openai", "elevenlabs"
+
+# --- Speech-to-text (understanding your voice input) ------------------
+stt:
+  enabled: true
+  provider: local         # runs Whisper locally — no cloud, no API key
+
+# --- Secrets -----------------------------------------------------------
+# Put the bot token in ~/.hermes/.env (NOT in config.yaml):
+#   DISCORD_BOT_TOKEN=your-b…here

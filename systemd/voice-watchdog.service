@@ -1,0 +1,16 @@
+[Unit]
+Description=Hermes Discord voice watchdog (monitors a voice channel, reminds to /voice join)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust user and paths to your setup:
+User=your-user
+EnvironmentFile=%h/voice-watchdog/.env
+ExecStart=/usr/bin/python3 %h/voice-watchdog/scripts/voice_watchdog.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
